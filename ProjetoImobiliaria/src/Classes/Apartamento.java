@@ -2,10 +2,17 @@ package Classes;
 
 import java.time.LocalDate;
 
-public class Apartamento extends ImovelResidencial {
+public class Apartamento extends ImovelResidencial { 
     private int andar;
     private double valorCondominio;
     private boolean portaria24Horas;
+
+    //Construtor de apartamento que estende de ImovelResidencial
+    //Código, Endereço, Data de Construção, Data de Disponibilidade, Status, Valor Sugerido
+    //Quantidade de Quartos, Quantidade de Suites, Sala de Estar
+    //Sala de Jantar, Quantidade de Vagas na Garagem, Área do Apartamento (m^2)
+    //Armario Embutido, Descrição, Andar, Valor de Condominio
+    //E o horario da portaria
 
     public Apartamento(String codigo, Endereco endereco, LocalDate dataConstrucao,
                        LocalDate dataDisponibilizacao, StatusImovel status,
