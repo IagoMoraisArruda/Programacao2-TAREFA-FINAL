@@ -30,6 +30,8 @@ public class Apartamento extends ImovelResidencial {
         this.portaria24Horas = portaria24Horas;
     }
 
+    //Reescre a função Detalhes Especificos 
+    
     @Override
     public String getDetalhesEspecificos() {
         return "Apartamento: " + detalhesResidenciais()
