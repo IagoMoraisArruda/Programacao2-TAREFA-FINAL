@@ -1,5 +1,6 @@
 package Classes;
-
+// A primeira Classe Criada
+//Base para Cliente e Funcionario
 public abstract class Pessoa {
     private String cpf;
     private String nome;
