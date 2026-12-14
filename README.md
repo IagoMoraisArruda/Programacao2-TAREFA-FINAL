@@ -1,360 +1,384 @@
 # 🏠 Sistema de Gerenciamento Imobiliário
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Linguagem-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Paradigma-POO-blue?style=for-the-badge" alt="POO" />
-  <img src="https://img.shields.io/badge/Status-Concluído-brightgreen?style=for-the-badge" alt="Status" />
-</p>
+![Java](https://img.shields.io/badge/Java-17+-orange?logo=openjdk)
+![POO](https://img.shields.io/badge/Paradigma-POO-blue)
+![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)
 
-Uma aplicação de gerenciamento imobiliário desenvolvida em Java, utilizando os conceitos de **Programação Orientada a Objetos (POO)** para administrar imóveis, clientes, funcionários e transações imobiliárias.
-
-O sistema permite realizar operações de compra e locação, controlar a disponibilidade dos imóveis, gerenciar comissões e consultar informações dos funcionários e das transações realizadas.
-
-> 📌 **Objetivo do Projeto:** Desenvolver uma aplicação que simule o funcionamento de uma imobiliária, aplicando conceitos de orientação a objetos, organização de classes, herança, encapsulamento, abstração e polimorfismo.
+Uma aplicação de gerenciamento imobiliário desenvolvida inteiramente em **Java**, utilizando os conceitos de Programação Orientada a Objetos (POO). O sistema permite administrar clientes, funcionários, imóveis e transações imobiliárias por meio de uma interface executada no terminal.
 
 ---
 
-## 🗺️ Sumário do Documento
+## 📑 Sumário
 
-- 📦 Estrutura do Projeto
-- 🛠️ Pré-requisitos
-- ⚠️ Aviso de Compatibilidade com Linux
-- 🍎 Guia de Instalação e Execução no macOS
-- ▶️ Como Executar o Projeto
-- 🎮 Funcionalidades Disponíveis
-- 🧠 Conceitos de Programação Orientada a Objetos
-- 📋 Regras de Negócio
-- 💾 Armazenamento de Dados
-- 📌 Observações
+- [📌 Sobre o Projeto](#-sobre-o-projeto)
+- [✨ Funcionalidades](#-funcionalidades)
+- [🧱 Estrutura do Projeto](#-estrutura-do-projeto)
+- [🛠️ Tecnologias Utilizadas](#️-tecnologias-utilizadas)
+- [📋 Pré-requisitos](#-pré-requisitos)
+- [⚙️ Instalação e Execução](#️-instalação-e-execução)
+  - [🪟 Windows](#-windows)
+  - [🐧 Linux](#-linux)
+  - [🍎 macOS](#-macos)
+- [📂 Organização das Classes](#-organização-das-classes)
+- [⚠️ Observações](#️-observações)
+- [📄 Considerações Finais](#-considerações-finais)
 
 ---
 
-## 📦 Estrutura do Projeto
+## 📌 Sobre o Projeto
+
+O **Sistema de Gerenciamento Imobiliário** foi desenvolvido com o objetivo de aplicar conceitos fundamentais da linguagem Java e da Programação Orientada a Objetos em um cenário prático de administração imobiliária.
+
+A aplicação reúne funcionalidades para cadastrar e gerenciar clientes, funcionários e diferentes categorias de imóveis, além de realizar operações de venda e locação.
+
+O projeto utiliza uma estrutura orientada a objetos, com classes abstratas, herança, encapsulamento, enumerações e relacionamentos entre entidades.
+
+O sistema possui execução em terminal e mantém os dados durante a execução da aplicação por meio de coleções em memória.
+
+## ✨ Funcionalidades
+
+### 👥 Gerenciamento de pessoas
+
+- Cadastro e gerenciamento de clientes.
+- Cadastro e gerenciamento de funcionários.
+- Armazenamento de informações pessoais e de contato.
+- Registro de dados profissionais dos funcionários.
+- Associação de fiadores e indicações aos clientes.
+
+### 🏘️ Gerenciamento de imóveis
+
+O sistema contempla diferentes categorias de imóveis:
+
+- **Casa:** gerenciamento de características de imóveis residenciais.
+- **Apartamento:** informações adicionais de andar, condomínio e portaria.
+- **Terreno:** gerenciamento de área, largura, comprimento e aclive ou declive.
+- **Sala Comercial:** gerenciamento de área, banheiros e cômodos.
+
+Também são contempladas informações como endereço, proprietários, datas, valores e situação do imóvel.
+
+### 💰 Gerenciamento de transações
+
+- Registro de operações de venda.
+- Registro de operações de locação.
+- Associação de imóveis, clientes e funcionários responsáveis.
+- Numeração de contratos.
+- Registro de valores negociados.
+- Cálculo e registro de comissões da imobiliária e dos funcionários.
+- Identificação da forma de pagamento utilizada.
+
+### 🔎 Consultas e gerenciamento
+
+- Consulta de informações cadastradas.
+- Busca de imóveis e pessoas.
+- Gerenciamento dos registros realizados durante a execução.
+- Controle da disponibilidade dos imóveis para venda e locação.
+
+---
+
+## 🧱 Estrutura do Projeto
+
+A organização do código-fonte está dividida em três diretórios principais:
 
 ```text
 ProjetoImobiliaria/
 │
-├── src/
-│   │
-│   ├── Classes/
-│   │   ├── Apartamento.java       --> Representa imóveis do tipo apartamento
-│   │   ├── Casa.java              --> Representa imóveis do tipo casa
-│   │   ├── CategoriaImovel.java   --> Categorias dos imóveis
-│   │   ├── Cliente.java           --> Gerenciamento de clientes
-│   │   ├── Endereco.java          --> Informações de endereço
-│   │   ├── FormaPagamento.java    --> Formas de pagamento
-│   │   ├── Funcionario.java       --> Gerenciamento de funcionários
-│   │   ├── Imovel.java            --> Classe base dos imóveis
-│   │   ├── ImovelResidencial.java --> Classe base dos imóveis residenciais
-│   │   ├── Locacao.java           --> Representação de locações
-│   │   ├── Pessoa.java            --> Classe base para pessoas
-│   │   ├── SalaComercial.java     --> Representa salas comerciais
-│   │   ├── StatusImovel.java      --> Controle de disponibilidade
-│   │   ├── Terreno.java           --> Representa terrenos
-│   │   ├── Transacao.java         --> Classe base das transações
-│   │   └── Venda.java             --> Representação de vendas
-│   │
-│   ├── Main/
-│   │   └── Main.java              --> Menu principal e execução
-│   │
-│   └── service/
-│       └── Imobiliaria.java       --> Regras de negócio e gerenciamento
-│
-└── .gitignore
+└── src/
+    │
+    ├── Classes/
+    │   ├── Pessoa.java
+    │   ├── Cliente.java
+    │   ├── Funcionario.java
+    │   ├── Endereco.java
+    │   ├── Imovel.java
+    │   ├── ImovelResidencial.java
+    │   ├── Casa.java
+    │   ├── Apartamento.java
+    │   ├── Terreno.java
+    │   ├── SalaComercial.java
+    │   ├── Transacao.java
+    │   ├── Venda.java
+    │   ├── Locacao.java
+    │   ├── CategoriaImovel.java
+    │   ├── StatusImovel.java
+    │   └── FormaPagamento.java
+    │
+    ├── service/
+    │   └── Imobiliaria.java
+    │
+    └── Main/
+        └── Main.java
 ```
 
-### Organização do código
-
-O projeto foi dividido em três pacotes principais:
-
-- **Classes:** contém as entidades do sistema, como imóveis, clientes, funcionários e transações.
-- **Main:** responsável pela inicialização e interação com o usuário através do terminal.
-- **service:** concentra as operações e regras de negócio da imobiliária.
+*Observação: a estrutura acima apresenta a organização principal das classes do projeto. Os arquivos auxiliares e eventuais alterações na estrutura devem ser consultados diretamente no código-fonte.*
 
 ---
 
-## 🛠️ Pré-requisitos
+## 🛠️ Tecnologias Utilizadas
 
-Para executar o projeto, é necessário possuir:
-
-- **Java JDK:** versão 17 ou superior para execução geral.
-- **Java JDK 27:** recomendado para ambientes Linux, conforme o aviso de compatibilidade abaixo.
-- **IntelliJ IDEA:** Community ou Ultimate (opcional, mas recomendado).
-- **Terminal:** para executar e interagir com a aplicação.
+| Tecnologia | Aplicação |
+|---|---|
+| Java | Linguagem de programação |
+| Programação Orientada a Objetos | Organização e modelagem do sistema |
+| Collections Framework | Armazenamento e gerenciamento de dados em memória |
+| Git | Controle de versão |
+| GitHub | Hospedagem do código-fonte |
 
 ---
 
-## ⚠️ Aviso de Compatibilidade com Linux
+## 📋 Pré-requisitos
 
-> [!WARNING]
-> **Atenção, usuários Linux!**
->
-> O projeto pode apresentar problemas de execução ou comportamento inesperado em determinados ambientes Linux.
->
-> Caso ocorram esses problemas, é necessário utilizar o **Java JDK 27** para executar a aplicação.
->
-> Recomenda-se verificar a versão do Java instalada antes de iniciar o programa.
+Antes de executar o projeto, é necessário possuir:
 
-Para verificar a versão instalada:
+- **Java JDK:** versão 17 ou superior como ambiente inicial de execução.
+- **Terminal:** Prompt de Comando, PowerShell ou terminal do sistema operacional.
+- **Git (opcional):** para clonar o repositório.
+
+Para verificar se o Java está instalado, execute:
 
 ```bash
 java -version
 javac -version
 ```
 
-Caso seja necessário utilizar o Java 27, certifique-se de que tanto o `java` quanto o `javac` estejam apontando para essa versão.
+Os dois comandos devem apresentar as versões instaladas do Java e do compilador.
 
 ---
 
-## 🍎 Guia de Instalação e Execução no macOS
+## ⚙️ Instalação e Execução
 
-Esta seção apresenta os procedimentos para preparar o ambiente Java e executar o projeto em computadores com macOS.
+O projeto pode ser compilado e executado nos sistemas operacionais Windows, Linux e macOS.
 
-### Passo 1 — Instalar o Java JDK
+### 🪟 Windows
 
-Uma das maneiras de instalar o Java no macOS é utilizando o Homebrew.
+**1. Instalar o Java JDK**
 
-Caso ainda não possua o Homebrew instalado, consulte o site oficial:
+Caso ainda não possua o Java instalado:
 
-https://brew.sh/
+1. Acesse o site oficial do [Eclipse Adoptium](https://adoptium.net/).
+2. Baixe uma versão do JDK compatível com seu sistema.
+3. Execute o instalador.
+4. Conclua a instalação e abra um novo terminal.
 
-Depois de instalar o Homebrew, abra o Terminal e execute:
+**2. Verificar a instalação**
+
+Abra o PowerShell e execute:
+
+```powershell
+java -version
+javac -version
+```
+
+**3. Acessar o diretório do projeto**
+
+Abra o PowerShell na pasta principal do projeto:
+
+```powershell
+cd caminho\para\ProjetoImobiliaria
+```
+
+**4. Compilar o projeto**
+
+Execute os comandos:
+
+```powershell
+New-Item -ItemType Directory -Force -Path out
+$arquivos = Get-ChildItem -Path .\src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -d out $arquivos
+```
+
+**5. Executar o sistema**
+
+Após a compilação, execute:
+
+```powershell
+java -cp out Main.Main
+```
+
+O menu principal será exibido no terminal.
+
+---
+
+### 🐧 Linux
+
+**1. Instalar o Java JDK**
+
+Em distribuições baseadas em Debian ou Ubuntu, abra o terminal e execute:
+
+```bash
+sudo apt update
+sudo apt install openjdk-17-jdk
+```
+
+Em distribuições baseadas em Fedora, utilize:
+
+```bash
+sudo dnf install java-17-openjdk-devel
+```
+
+**2. Verificar a instalação**
+
+Execute:
+
+```bash
+java -version
+javac -version
+```
+
+**3. Acessar o diretório do projeto**
+
+Navegue até a pasta principal:
+
+```bash
+cd caminho/para/ProjetoImobiliaria
+```
+
+**4. Compilar o projeto**
+
+Execute:
+
+```bash
+mkdir -p out
+javac -d out src/Classes/*.java src/service/*.java src/Main/*.java
+```
+
+**5. Executar o sistema**
+
+Execute:
+
+```bash
+java -cp out Main.Main
+```
+
+**⚠️ Aviso de compatibilidade no Linux**
+
+Dependendo da distribuição Linux e do ambiente Java utilizado, podem ocorrer problemas durante a compilação ou execução do projeto.
+
+Caso encontre erros de compatibilidade, verifique a versão do JDK instalada. Em determinados ambientes, pode ser necessário testar a execução com o **Java 27**, conforme a compatibilidade indicada para o projeto.
+
+A utilização de uma versão diferente do JDK não garante, por si só, a correção de todos os problemas. É importante verificar as mensagens de erro apresentadas pelo compilador e pelo terminal.
+
+---
+
+### 🍎 macOS
+
+**1. Instalar o Java JDK**
+
+Acesse o site oficial do [Eclipse Adoptium](https://adoptium.net/).
+
+1. Selecione o macOS como sistema operacional.
+2. Escolha a arquitetura correspondente ao seu computador.
+3. Baixe o instalador do JDK.
+4. Execute o instalador e conclua a instalação.
+
+Outra possibilidade é utilizar o [Homebrew](https://brew.sh/), caso já esteja instalado:
 
 ```bash
 brew install --cask temurin@17
 ```
 
-O comando instala o Eclipse Temurin JDK 17.
+**2. Verificar a instalação**
 
-### Passo 2 — Verificar a instalação
-
-Após a instalação, verifique se o Java está disponível:
+Abra o Terminal e execute:
 
 ```bash
 java -version
 javac -version
 ```
 
-Os dois comandos devem apresentar uma versão instalada do Java.
+**3. Configurar o JAVA_HOME (opcional)**
 
-### Passo 3 — Configurar o JAVA_HOME (se necessário)
-
-Caso o macOS não reconheça o JDK instalado, consulte o caminho da instalação:
-
-```bash
-/usr/libexec/java_home -V
-```
-
-Para configurar o Java 17 na sessão atual do Terminal:
+Caso seja necessário configurar manualmente o caminho do Java, execute:
 
 ```bash
 export JAVA_HOME=$(/usr/libexec/java_home -v 17)
 export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
-Para manter essa configuração entre sessões, adicione os comandos ao arquivo `~/.zshrc` e reinicie o Terminal.
-
-### Passo 4 — Clonar o repositório
+Para manter essa configuração entre sessões, adicione as duas linhas ao arquivo `~/.zshrc` e reinicie o terminal ou execute:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+source ~/.zshrc
 ```
 
-Entre na pasta do projeto:
+**4. Acessar o diretório do projeto**
+
+Navegue até a pasta principal:
 
 ```bash
-cd ProjetoImobiliaria
+cd caminho/para/ProjetoImobiliaria
 ```
 
-### Passo 5 — Compilar o projeto
+**5. Compilar o projeto**
 
-Na pasta principal do projeto, execute:
+Execute:
 
 ```bash
+mkdir -p out
 javac -d out src/Classes/*.java src/service/*.java src/Main/*.java
 ```
 
-O comando irá compilar as classes e organizar os arquivos `.class` dentro da pasta `out`.
+**6. Executar o sistema**
 
-### Passo 6 — Executar a aplicação
+Execute:
 
 ```bash
 java -cp out Main.Main
 ```
 
-Após a execução, o menu principal será apresentado no Terminal do macOS.
-
-> [!NOTE]
-> Os comandos de compilação e execução são os mesmos utilizados nos ambientes Linux e Windows com Java configurado. Caso ocorram problemas de compatibilidade, verifique a versão do JDK e as configurações do ambiente.
+O menu principal será exibido no Terminal.
 
 ---
 
-## ▶️ Como Executar o Projeto
+## 📂 Organização das Classes
 
-### Passo 1 — Clonar o repositório
+O sistema foi estruturado para separar as responsabilidades de cada parte da aplicação.
 
-```bash
-git clone URL_DO_REPOSITORIO
-```
+### Classes principais
 
-Entre na pasta do projeto:
-
-```bash
-cd ProjetoImobiliaria
-```
-
-### Passo 2 — Verificar a instalação do Java
-
-```bash
-java -version
-javac -version
-```
-
-Certifique-se de que o JDK esteja instalado e configurado corretamente.
-
-### Passo 3 — Compilar o projeto
-
-Na pasta principal do projeto, execute:
-
-```bash
-javac -d out src/Classes/*.java src/service/*.java src/Main/*.java
-```
-
-O comando irá compilar as classes e organizar os arquivos `.class` dentro da pasta `out`.
-
-### Passo 4 — Executar a aplicação
-
-```bash
-java -cp out Main.Main
-```
-
-Após a execução, o menu principal será apresentado no terminal.
-
----
-
-## 🎮 Funcionalidades Disponíveis
-
-O sistema disponibiliza um menu interativo com as seguintes operações:
-
-| Opção | Funcionalidade |
+| Classe | Responsabilidade |
 |---|---|
-| 1 | Listar imóveis cadastrados |
-| 2 | Buscar imóveis por bairro |
-| 3 | Listar imóveis disponíveis para venda |
-| 4 | Listar imóveis disponíveis para locação |
-| 5 | Registrar venda de imóvel |
-| 6 | Registrar locação de imóvel |
-| 7 | Listar transações realizadas |
-| 8 | Consultar salário de funcionário |
-| 9 | Cadastrar cliente |
-| 10 | Cadastrar funcionário |
-| 11 | Cadastrar imóvel |
-| 0 | Encerrar o sistema |
+| `Pessoa` | Classe abstrata que reúne informações comuns de pessoas. |
+| `Cliente` | Representa os clientes da imobiliária. |
+| `Funcionario` | Representa os funcionários e suas informações profissionais. |
+| `Endereco` | Armazena os dados de endereço. |
+| `Imovel` | Classe abstrata que representa as características gerais de um imóvel. |
+| `ImovelResidencial` | Classe abstrata para imóveis residenciais. |
+| `Casa` | Representa imóveis do tipo casa. |
+| `Apartamento` | Representa imóveis do tipo apartamento. |
+| `Terreno` | Representa imóveis do tipo terreno. |
+| `SalaComercial` | Representa imóveis comerciais. |
+| `Transacao` | Classe abstrata que representa operações imobiliárias. |
+| `Venda` | Representa uma operação de venda. |
+| `Locacao` | Representa uma operação de locação. |
+| `Imobiliaria` | Serviço responsável pelo gerenciamento dos registros e operações do sistema. |
+| `Main` | Responsável pelo menu principal e interação com o usuário. |
 
-### 🏡 Gerenciamento de Imóveis
+### Enumerações
 
-- Cadastro de diferentes categorias de imóveis.
-- Consulta de imóveis cadastrados.
-- Busca por bairro.
-- Controle de disponibilidade para venda e locação.
-- Atualização do status após a conclusão de uma transação.
+O projeto utiliza enumerações para padronizar informações e evitar valores inconsistentes:
 
-### 👥 Gerenciamento de Clientes e Funcionários
-
-- Cadastro de clientes.
-- Cadastro de funcionários.
-- Busca por CPF.
-- Associação de proprietários aos imóveis.
-- Controle de informações dos funcionários.
-
-### 💰 Gerenciamento de Transações
-
-- Registro de vendas.
-- Registro de locações.
-- Geração automática de números de contrato.
-- Registro de valores negociados.
-- Controle de comissões imobiliárias.
-- Histórico de transações realizadas.
+- `CategoriaImovel`: identifica a categoria do imóvel.
+- `StatusImovel`: identifica a situação do imóvel, como disponível para venda, disponível para locação, vendido ou alugado.
+- `FormaPagamento`: identifica as formas de pagamento disponíveis.
 
 ---
 
-## 🧠 Conceitos de Programação Orientada a Objetos
+## ⚠️ Observações
 
-O projeto utiliza os principais conceitos de POO:
-
-| Conceito | Aplicação no Projeto |
-|---|---|
-| Encapsulamento | Proteção dos atributos e utilização de métodos de acesso |
-| Herança | Especialização de classes, como Casa, Apartamento e Terreno |
-| Abstração | Classes abstratas para representar entidades genéricas |
-| Polimorfismo | Comportamentos específicos para diferentes tipos de imóveis e transações |
-| Enumerações | Controle de categorias, status e formas de pagamento |
-
-### Hierarquia de Classes
-
-A organização das classes permite reutilizar atributos e comportamentos entre diferentes entidades.
-
-Exemplos:
-
-- `Pessoa` → `Cliente` e `Funcionario`.
-- `Imovel` → `ImovelResidencial`, `Terreno` e `SalaComercial`.
-- `ImovelResidencial` → `Casa` e `Apartamento`.
-- `Transacao` → `Venda` e `Locacao`.
-
-Essa estrutura facilita a manutenção e a expansão do sistema.
+- O sistema possui interface baseada em terminal.
+- Os dados são armazenados em coleções na memória durante a execução.
+- Ao encerrar a aplicação, os dados cadastrados durante aquela execução não são preservados.
+- O projeto não possui integração com banco de dados.
+- O projeto não possui interface gráfica.
+- A execução depende da instalação e configuração adequada do JDK.
+- Os comandos de compilação pressupõem que a estrutura de diretórios apresentada neste documento seja mantida.
 
 ---
 
-## 📋 Regras de Negócio
+## 📄 Considerações Finais
 
-O sistema implementa validações para garantir a consistência das operações imobiliárias.
+O desenvolvimento do Sistema de Gerenciamento Imobiliário permitiu aplicar conceitos importantes da linguagem Java e da Programação Orientada a Objetos, incluindo abstração, encapsulamento, herança, polimorfismo, enumerações e organização em classes.
 
-Entre as principais regras estão:
+O resultado é uma aplicação funcional em terminal, organizada em diferentes componentes e capaz de realizar operações básicas de gerenciamento imobiliário.
 
-- Não permitir o cadastro de imóveis sem pelo menos um proprietário.
-- Impedir o cadastro de imóveis com códigos duplicados.
-- Impedir CPFs duplicados dentro dos cadastros de clientes e funcionários.
-- Não permitir a venda de imóveis indisponíveis para venda.
-- Não permitir a locação de imóveis indisponíveis para locação.
-- Exigir pelo menos um fiador para realizar uma locação.
-- Exigir pelo menos duas indicações para realizar uma locação.
-- Não permitir valores negociados menores ou iguais a zero.
-- Não permitir comissões imobiliárias negativas.
-- Atualizar automaticamente o status do imóvel após uma transação.
-
----
-
-## 💾 Armazenamento de Dados
-
-Atualmente, o sistema utiliza estruturas de dados em memória, principalmente `ArrayList`, para armazenar:
-
-- Imóveis;
-- Clientes;
-- Funcionários;
-- Transações.
-
-**Importante:** o projeto não possui integração com banco de dados. Dessa forma, os dados cadastrados durante a execução são perdidos quando a aplicação é encerrada.
-
----
-
-## 📌 Observações
-
-- A aplicação possui interface textual executada pelo terminal.
-- Alguns dados de exemplo são cadastrados automaticamente durante a inicialização.
-- O sistema foi organizado em pacotes para facilitar a manutenção e a compreensão do código.
-- O projeto foi concluído e atende ao escopo de funcionalidades implementado.
-- A persistência em banco de dados e a implementação de uma interface gráfica não fazem parte da versão atual.
-
----
-
-## 👨‍💻 Desenvolvimento
-
-Projeto desenvolvido com Java, utilizando Programação Orientada a Objetos para simular as operações de uma imobiliária.
-
-O foco principal foi aplicar conceitos de engenharia de software e organização de código em uma aplicação prática.
-
----
-
-<p align="center">
-  Desenvolvido com ☕ Java
-</p>
+**Status do projeto: Concluído.**
