@@ -1,6 +1,6 @@
 # 🏠 Sistema de Gerenciamento Imobiliário
 
-![Java](https://img.shields.io/badge/Java-17+-orange?logo=openjdk)
+![Java](https://img.shields.io/badge/Java-27-orange?logo=openjdk)
 ![POO](https://img.shields.io/badge/Paradigma-POO-blue)
 ![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)
 
@@ -109,8 +109,6 @@ ProjetoImobiliaria/
         └── Main.java
 ```
 
-*Observação: a estrutura acima apresenta a organização principal das classes do projeto. Os arquivos auxiliares e eventuais alterações na estrutura devem ser consultados diretamente no código-fonte.*
-
 ---
 
 ## 🛠️ Tecnologias Utilizadas
@@ -129,18 +127,28 @@ ProjetoImobiliaria/
 
 Antes de executar o projeto, é necessário possuir:
 
-- **Java JDK:** versão 17 ou superior como ambiente inicial de execução.
+- **Oracle JDK 27:** ambiente de desenvolvimento Java.
 - **Terminal:** Prompt de Comando, PowerShell ou terminal do sistema operacional.
 - **Git (opcional):** para clonar o repositório.
 
-Para verificar se o Java está instalado, execute:
+### Download do Java
+
+O projeto utiliza o **Oracle JDK 27**, disponibilizado gratuitamente pela Oracle sob a licença Oracle No-Fee Terms and Conditions (NFTC).
+
+Acesse a página oficial:
+
+**[Oracle JDK 27 — Downloads](https://www.oracle.com/java/technologies/downloads/)**
+
+Selecione o instalador correspondente ao seu sistema operacional e arquitetura.
+
+Para verificar se o Java está instalado corretamente, execute:
 
 ```bash
 java -version
 javac -version
 ```
 
-Os dois comandos devem apresentar as versões instaladas do Java e do compilador.
+Os dois comandos devem apresentar a versão instalada do Java.
 
 ---
 
@@ -150,14 +158,12 @@ O projeto pode ser compilado e executado nos sistemas operacionais Windows, Linu
 
 ### 🪟 Windows
 
-**1. Instalar o Java JDK**
+**1. Instalar o Oracle JDK 27**
 
-Caso ainda não possua o Java instalado:
-
-1. Acesse o site oficial do [Eclipse Adoptium](https://adoptium.net/).
-2. Baixe uma versão do JDK compatível com seu sistema.
-3. Execute o instalador.
-4. Conclua a instalação e abra um novo terminal.
+1. Acesse a página oficial de [downloads da Oracle](https://www.oracle.com/java/technologies/downloads/).
+2. Selecione a versão JDK 27.
+3. Na seção Windows, baixe o instalador x64 `.exe` ou `.msi`.
+4. Execute o instalador e siga as instruções apresentadas.
 
 **2. Verificar a instalação**
 
@@ -178,7 +184,7 @@ cd caminho\para\ProjetoImobiliaria
 
 **4. Compilar o projeto**
 
-Execute os comandos:
+Execute:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path out
@@ -200,20 +206,25 @@ O menu principal será exibido no terminal.
 
 ### 🐧 Linux
 
-**1. Instalar o Java JDK**
+**1. Instalar o Oracle JDK 27**
 
-Em distribuições baseadas em Debian ou Ubuntu, abra o terminal e execute:
+1. Acesse a página oficial de [downloads da Oracle](https://www.oracle.com/java/technologies/downloads/).
+2. Selecione a versão JDK 27.
+3. Na seção Linux, escolha o pacote correspondente à sua distribuição e arquitetura.
 
-```bash
-sudo apt update
-sudo apt install openjdk-17-jdk
-```
-
-Em distribuições baseadas em Fedora, utilize:
+Para distribuições baseadas em Debian ou Ubuntu, baixe o pacote `.deb` e instale com:
 
 ```bash
-sudo dnf install java-17-openjdk-devel
+sudo apt install ./jdk-27_linux-x64_bin.deb
 ```
+
+Para distribuições baseadas em Fedora, baixe o pacote `.rpm` e instale com:
+
+```bash
+sudo dnf install ./jdk-27_linux-x64_bin.rpm
+```
+
+Os nomes dos arquivos podem variar conforme a arquitetura e a atualização disponibilizada.
 
 **2. Verificar a instalação**
 
@@ -251,30 +262,25 @@ java -cp out Main.Main
 
 **⚠️ Aviso de compatibilidade no Linux**
 
-Dependendo da distribuição Linux e do ambiente Java utilizado, podem ocorrer problemas durante a compilação ou execução do projeto.
+Dependendo da distribuição Linux e da configuração do ambiente Java, podem ocorrer problemas durante a compilação ou execução do projeto.
 
-Caso encontre erros de compatibilidade, verifique a versão do JDK instalada. Em determinados ambientes, pode ser necessário testar a execução com o **Java 27**, conforme a compatibilidade indicada para o projeto.
+Caso encontre erros, verifique se o JDK 27 está instalado corretamente e se os comandos `java` e `javac` estão apontando para a mesma instalação.
 
-A utilização de uma versão diferente do JDK não garante, por si só, a correção de todos os problemas. É importante verificar as mensagens de erro apresentadas pelo compilador e pelo terminal.
+Também confira as mensagens de erro apresentadas pelo compilador e pelo terminal antes de realizar alterações na configuração do ambiente.
 
 ---
 
 ### 🍎 macOS
 
-**1. Instalar o Java JDK**
+**1. Instalar o Oracle JDK 27**
 
-Acesse o site oficial do [Eclipse Adoptium](https://adoptium.net/).
-
-1. Selecione o macOS como sistema operacional.
-2. Escolha a arquitetura correspondente ao seu computador.
-3. Baixe o instalador do JDK.
-4. Execute o instalador e conclua a instalação.
-
-Outra possibilidade é utilizar o [Homebrew](https://brew.sh/), caso já esteja instalado:
-
-```bash
-brew install --cask temurin@17
-```
+1. Acesse a página oficial de [downloads da Oracle](https://www.oracle.com/java/technologies/downloads/).
+2. Selecione a versão JDK 27.
+3. Na seção macOS, escolha a arquitetura correspondente ao computador:
+   - **ARM64:** para computadores Apple Silicon (M1, M2, M3, M4 e posteriores).
+   - **x64:** para computadores Mac com processadores Intel.
+4. Baixe o instalador `.dmg`.
+5. Abra o arquivo baixado e siga as instruções de instalação.
 
 **2. Verificar a instalação**
 
@@ -290,11 +296,11 @@ javac -version
 Caso seja necessário configurar manualmente o caminho do Java, execute:
 
 ```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+export JAVA_HOME=$(/usr/libexec/java_home -v 27)
 export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
-Para manter essa configuração entre sessões, adicione as duas linhas ao arquivo `~/.zshrc` e reinicie o terminal ou execute:
+Para manter essa configuração entre sessões, adicione as duas linhas ao arquivo `~/.zshrc` e execute:
 
 ```bash
 source ~/.zshrc
@@ -355,7 +361,7 @@ O sistema foi estruturado para separar as responsabilidades de cada parte da apl
 
 ### Enumerações
 
-O projeto utiliza enumerações para padronizar informações e evitar valores inconsistentes:
+O projeto utiliza enumerações para padronizar informações:
 
 - `CategoriaImovel`: identifica a categoria do imóvel.
 - `StatusImovel`: identifica a situação do imóvel, como disponível para venda, disponível para locação, vendido ou alugado.
@@ -370,7 +376,7 @@ O projeto utiliza enumerações para padronizar informações e evitar valores i
 - Ao encerrar a aplicação, os dados cadastrados durante aquela execução não são preservados.
 - O projeto não possui integração com banco de dados.
 - O projeto não possui interface gráfica.
-- A execução depende da instalação e configuração adequada do JDK.
+- A execução depende da instalação e configuração adequada do Oracle JDK.
 - Os comandos de compilação pressupõem que a estrutura de diretórios apresentada neste documento seja mantida.
 
 ---
