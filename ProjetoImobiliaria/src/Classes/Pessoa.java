@@ -47,3 +47,4 @@ public abstract class Pessoa {
     public String getProfissao() { return profissao; }
     public void setProfissao(String profissao) { this.profissao = profissao; }
 }
+

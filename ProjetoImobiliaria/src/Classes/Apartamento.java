@@ -49,3 +49,4 @@ public class Apartamento extends ImovelResidencial {
     public boolean isPortaria24Horas() { return portaria24Horas; }
     public void setPortaria24Horas(boolean portaria24Horas) { this.portaria24Horas = portaria24Horas; }
 }
+
